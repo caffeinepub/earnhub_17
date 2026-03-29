@@ -1,0 +1,94 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  src: url("/assets/fonts/PlusJakartaSans.woff2") format("woff2");
+  font-weight: 300 700;
+  font-display: swap;
+}
+
+@layer base {
+  :root {
+    --radius: 0.75rem;
+    --background: 0.11 0.025 220;
+    --foreground: 0.95 0.015 213;
+    --card: 0.17 0.032 218;
+    --card-foreground: 0.95 0.015 213;
+    --popover: 0.17 0.032 218;
+    --popover-foreground: 0.95 0.015 213;
+    --primary: 0.79 0.1 189;
+    --primary-foreground: 0.11 0.025 220;
+    --secondary: 0.2 0.035 218;
+    --secondary-foreground: 0.95 0.015 213;
+    --muted: 0.2 0.025 218;
+    --muted-foreground: 0.61 0.022 215;
+    --accent: 0.82 0.17 155;
+    --accent-foreground: 0.11 0.025 220;
+    --destructive: 0.65 0.22 25;
+    --destructive-foreground: 0.95 0.015 213;
+    --border: 0.22 0.025 218;
+    --input: 0.22 0.025 218;
+    --ring: 0.79 0.1 189;
+    --chart-1: 0.79 0.1 189;
+    --chart-2: 0.82 0.17 155;
+    --chart-3: 0.65 0.12 240;
+    --chart-4: 0.75 0.13 55;
+    --chart-5: 0.7 0.18 310;
+    --sidebar: 0.14 0.03 218;
+    --sidebar-foreground: 0.95 0.015 213;
+    --sidebar-primary: 0.79 0.1 189;
+    --sidebar-primary-foreground: 0.11 0.025 220;
+    --sidebar-accent: 0.19 0.03 218;
+    --sidebar-accent-foreground: 0.95 0.015 213;
+    --sidebar-border: 0.22 0.025 218;
+    --sidebar-ring: 0.79 0.1 189;
+  }
+
+  * {
+    @apply border-border;
+  }
+  html {
+    color-scheme: dark;
+  }
+  body {
+    @apply bg-background text-foreground font-sans;
+    font-family: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: oklch(var(--border));
+    border-radius: 3px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: oklch(var(--muted-foreground) / 0.4);
+  }
+}
+
+@layer utilities {
+  .glow-teal {
+    box-shadow: 0 0 24px oklch(var(--primary) / 0.2), 0 0 48px
+      oklch(var(--primary) / 0.08);
+  }
+  .glow-green {
+    box-shadow: 0 0 20px oklch(var(--accent) / 0.2);
+  }
+  .card-border {
+    border: 1px solid oklch(var(--border));
+  }
+  .gradient-bg {
+    background: linear-gradient(
+      135deg,
+      oklch(0.14 0.03 218) 0%,
+      oklch(0.11 0.025 220) 100%
+    );
+  }
+}
