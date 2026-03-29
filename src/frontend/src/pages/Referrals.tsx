@@ -30,6 +30,7 @@ export default function Referrals() {
 
   const activeReferrals = profile ? Number(profile.activeReferrals) : 0;
   const referralEarnings = activeReferrals * 12.5;
+  const referralLink = `${window.location.origin}?ref=${referralCode || ""}`;
 
   const handleCopy = () => {
     if (referralCode) {
@@ -39,8 +40,7 @@ export default function Referrals() {
   };
 
   const handleCopyLink = () => {
-    const link = `https://earnhub.app/ref/${referralCode || ""}`;
-    navigator.clipboard.writeText(link);
+    navigator.clipboard.writeText(referralLink);
     toast.success("Referral link copied!");
   };
 
@@ -53,7 +53,6 @@ export default function Referrals() {
         </p>
       </div>
 
-      {/* Stats */}
       <div
         className="grid grid-cols-1 sm:grid-cols-3 gap-4"
         data-ocid="referrals.stats.section"
@@ -115,7 +114,6 @@ export default function Referrals() {
         </Card>
       </div>
 
-      {/* Referral code card */}
       <Card className="bg-card border-border">
         <CardHeader>
           <CardTitle className="text-base font-semibold">
@@ -148,20 +146,43 @@ export default function Referrals() {
               <Copy className="w-4 h-4" />
             </Button>
           </div>
-          <div className="flex gap-2">
-            <Button
-              className="flex-1 bg-primary text-primary-foreground hover:bg-primary/90"
-              onClick={handleCopyLink}
-              data-ocid="referral.copy_link.button"
-            >
-              <Share2 className="w-4 h-4 mr-2" />
-              Copy Referral Link
-            </Button>
+          <div className="space-y-2">
+            <p className="text-xs text-muted-foreground font-medium">
+              Your Referral Link
+            </p>
+            <div className="flex gap-2">
+              {codeLoading ? (
+                <Skeleton className="h-10 flex-1" />
+              ) : (
+                <Input
+                  readOnly
+                  value={referralLink}
+                  className="bg-secondary border-border font-mono text-foreground flex-1 text-xs"
+                  data-ocid="referral.link.input"
+                />
+              )}
+              <Button
+                variant="outline"
+                size="icon"
+                onClick={handleCopyLink}
+                className="border-border"
+                data-ocid="referral.copy_link_icon.button"
+              >
+                <Copy className="w-4 h-4" />
+              </Button>
+            </div>
           </div>
+          <Button
+            className="w-full bg-primary text-primary-foreground hover:bg-primary/90"
+            onClick={handleCopyLink}
+            data-ocid="referral.copy_link.button"
+          >
+            <Share2 className="w-4 h-4 mr-2" />
+            Copy Referral Link
+          </Button>
         </CardContent>
       </Card>
 
-      {/* How it works */}
       <Card className="bg-card border-border">
         <CardHeader>
           <CardTitle className="text-base font-semibold">
